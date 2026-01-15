@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Purchases</h1>
+
+<form method="POST">
+    <select name="item_id" required>
+        {% for item in items %}
+        <option value="{{ item.id }}">{{ item.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input name="quantity" type="number" placeholder="Quantity" min="1" required>
+    <button type="submit">Purchase</button>
+</form>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Date</th>
+    </tr>
+
+    {% for p in purchases %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.quantity }}</td>
+        <td>{{ p.date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

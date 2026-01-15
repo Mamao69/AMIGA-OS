@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="cards">
+    <div class="card blue">
+        <h3>Total Items</h3>
+        <p>{{ total_items }}</p>
+    </div>
+
+    <div class="card green">
+        <h3>Stock In</h3>
+        <p>{{ stock_in }}</p>
+    </div>
+
+    <div class="card orange">
+        <h3>Stock Out</h3>
+        <p>{{ stock_out }}</p>
+    </div>
+
+    <div class="card red">
+        <h3>Low Stock</h3>
+        <p>{{ low_stock }}</p>
+    </div>
+</div>
+{% endblock %}

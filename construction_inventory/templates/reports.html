@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Reports</h1>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reports %}
+            <tr>
+                <td>{{ r.item }}</td>
+                <td>{{ r.type }}</td>
+                <td>{{ r.qty }}</td>
+                <td>{{ r.date }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="empty">No records yet</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

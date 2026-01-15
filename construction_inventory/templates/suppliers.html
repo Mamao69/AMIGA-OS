@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Suppliers</h1>
+
+<form method="POST">
+    <input name="name" placeholder="Supplier Name" required>
+    <input name="email" placeholder="Email">
+    <input name="contact" placeholder="Contact Number">
+    <button>Add Supplier</button>
+</form>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Contact</th>
+    </tr>
+
+    {% for s in suppliers %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.contact }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

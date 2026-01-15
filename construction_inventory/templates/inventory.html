@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Inventory</h1>
+
+<form method="POST">
+    <input name="name" placeholder="Item name" required>
+    <input name="qty" type="number" placeholder="Quantity" required>
+    <input name="min_qty" type="number" placeholder="Min Qty" required>
+    <button>Add Item</button>
+</form>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Qty</th>
+        <th>Min</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>{{ item.min_qty }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

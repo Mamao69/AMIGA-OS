@@ -1,0 +1,299 @@
+
+
+:root {
+    --bg: #0f172a;
+    --sidebar: #020617;
+    --card: #020617;
+    --accent: #3b82f6;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #020617, #020617);
+    color: white;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+}
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+    background: #f1f5f9;
+}
+
+.sidebar h2 {
+    color: #ffffff;
+    margin-bottom: 30px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #e5e7eb;
+    padding: 10px 15px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.sidebar nav a:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    color: #eeeff0;
+    text-decoration: none;
+    transition: background 0.2s ease, padding-left 0.2s ease;
+    font-size: 15px;
+    font-weight: 500
+}
+
+.sidebar a:hover {
+    background: #1e293b;
+    padding-left: 22px; /* safe animation INSIDE sidebar */
+}
+
+/* ---------- CONTENT ---------- */
+.content {
+    margin-left: 250px;
+    padding: 30px;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- DASHBOARD CARDS ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    transition: transform .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card p {
+    font-size: 32px;
+    margin: 10px 0 0;
+    color: white;
+}
+
+/* ---------- FORMS ---------- */
+form {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select {
+    background: #020617;
+    border: 1px solid var(--border);
+    padding: 10px;
+    color: white;
+    border-radius: 8px;
+}
+
+button {
+    background: var(--accent);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background: #020617;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+tr {
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover {
+    background: rgba(59,130,246,.1);
+}
+
+
+/* ---------- SPLASH ---------- */
+.splash-body {
+    background: radial-gradient(circle, #020617, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    animation: fadeOut 2s ease forwards;
+}
+
+.splash-container {
+    text-align: center;
+    animation: zoomIn 1.2s ease;
+}
+
+.splash-logo {
+    width: 120px;
+    margin-bottom: 15px;
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- LOGIN ---------- */
+.login-container {
+    max-width: 400px;
+    margin: 120px auto;
+    background: #020617;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.6);
+    animation: fadeIn .6s ease;
+}
+
+.login-container img {
+    width: 80px;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-container input {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.login-container button {
+    width: 100%;
+}
+
+.main {
+    margin-left: 260px;
+    padding: 30px;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    min-height: 100vh;
+    background: #e5e7eb; /* light gray so content stands out */
+}
+
+/* THIS fixes the "all white" issue */
+.content-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+
+.main-content {
+    padding: 30px;
+    background: #f1f3f6;
+    min-height: 100vh;
+}
+
+.main-content table {
+    background: white;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.main-content th,
+.main-content td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    color: #000;
+}
+
+.main-content form input,
+.main-content form button {
+    margin-right: 10px;
+    padding: 8px;
+}
+
